@@ -38,6 +38,14 @@ Os workflows [`ec2.yml`](.github/workflows/ec2.yml), [`ecs.yml`](.github/workflo
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Credenciais da AWS (região `us-east-2`) |
 | `DBPORT`, `DBUSER`, `DBPASSWORD`, `DBNAME` | Conexão com o PostgreSQL |
 
+### Deploy desligado por padrão
+
+Os jobs que publicam imagem ou fazem deploy só rodam com a variável de repositório `DEPLOY_ENABLED` = `true` (Settings → Secrets and variables → Actions → Variables). Sem ela, o pipeline só compila e testa.
+
+Os secrets da tabela acima foram apagados do repositório (auditoria de 2026-12-04), porque a infraestrutura do curso não existe mais. Para rodar o deploy de novo, recrie cada secret com valores novos e depois ligue a `DEPLOY_ENABLED`.
+
+As actions estão fixadas por SHA de commit, e o `go.yml` declara `permissions: contents: read`. Ao atualizar uma action, troque o SHA (não volte para tag).
+
 ## A aplicação
 
 API REST de cadastro de alunos escrita em Go com [Gin](https://gin-gonic.com/) e [GORM](https://gorm.io/), usando PostgreSQL. É a aplicação de exemplo dos cursos da Alura (`guilhermeonrails/api-go-gin`); o foco deste repositório é o pipeline, não a API.
